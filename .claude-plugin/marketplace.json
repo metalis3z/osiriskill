@@ -1,0 +1,11 @@
+{
+  "name": "osiriskill",
+  "owner": { "name": "metalis3z" },
+  "plugins": [
+    {
+      "name": "osiriskill",
+      "source": "./plugins/osiriskill",
+      "description": "Skill Roblox per bidang: building (terrain, map, bangunan, interior), lighting, ui, mesh (Blender). Hook memilih satu skill per bidang yang diminta."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "osiriskill",
+  "description": "Skill Roblox per bidang: building (terrain, map, bangunan, interior), lighting, ui, mesh (Blender). Hook UserPromptSubmit memilih skill sesuai bidang yang diminta: satu bidang, satu skill.",
+  "author": { "name": "metalis3z" },
+  "homepage": "https://github.com/metalis3z/osiriskill",
+  "repository": "https://github.com/metalis3z/osiriskill",
+  "keywords": ["roblox", "roblox-studio", "terrain", "building", "lighting", "ui", "blender", "skills"]
+}

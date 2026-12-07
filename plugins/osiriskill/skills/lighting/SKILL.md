@@ -25,6 +25,7 @@ Skill ini mengatur cahaya scene Roblox Studio memakai preset dan langkah dari 10
 | Terrain, map, bangunan, ruangan/interior, dinding, jendela, dekorasi, menaruh prop/furnitur, membuat model lampu sebagai objek | `building` |
 | Modeling mesh di Blender (termasuk membuat mesh volume Plane + Array) | `mesh` |
 | UI / GUI | `ui` |
+| VFX skill/combat: partikel efek, slash, aura, hit/impact, projectile, beam efek | `vfx` |
 
 Aturan:
 - Satu tugas = satu skill. Jangan membangun atau menata objek dari skill ini.

@@ -23,6 +23,7 @@ Membuat dan memperbaiki mesh 3D di Blender untuk Roblox, dari primitive sampai m
 | Menata map, terrain, bangunan, interior, menempatkan prop/model di Studio | `building` |
 | Lighting | `lighting` |
 | UI | `ui` |
+| VFX di Studio: partikel, beam, slash, aura, hit/impact | `vfx` |
 
 Satu tugas = satu skill. Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga. Membuat model rumah/pohon di Blender = mesh; menyusun rumah dari Part atau menaruh model di map = building.
 

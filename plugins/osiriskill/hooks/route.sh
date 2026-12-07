@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # osiriskill: UserPromptSubmit hook.
-# Reads the prompt, finds which Roblox fields it asks for (building, lighting, ui, mesh)
+# Reads the prompt, finds which Roblox fields it asks for (building, lighting, ui, mesh, vfx)
 # and tells Claude to load exactly those skills. Prompts not about Roblox get no output.
 # Needs only bash and awk (Git Bash on Windows, macOS, Linux). Any failure exits 0 silently.
 
@@ -25,10 +25,14 @@ BEGIN { RS = "\001" }
   # Not a game field: websites, Claude setup
   block = " website web html css portofolio claude skill skills hook hooks mcp "
   split("landing page|settings json", blockp, "|")
-  for (i = 1; i <= n; i++) if (index(block, " " w[i] " ")) exit
+  # "efek skill" / "skill effect" is a VFX request, not Claude skill setup
+  for (i = 1; i <= n; i++) if (index(block, " " w[i] " ")) {
+    if ((w[i] == "skill" || w[i] == "skills") && ((i > 1 && w[i-1] == "efek") || (i < n && (w[i+1] == "effect" || w[i+1] == "effects" || w[i+1] == "vfx")))) continue
+    exit
+  }
   for (k in blockp) if (index(text, " " blockp[k] " ")) exit
 
-  field[1] = "building"; field[2] = "lighting"; field[3] = "ui"; field[4] = "mesh"
+  field[1] = "building"; field[2] = "lighting"; field[3] = "ui"; field[4] = "mesh"; field[5] = "vfx"
   strong["building"] = "terrain|bangunan|building|interior|dekor|dekorasi|furnitur|furniture|ruangan|kamar|lobby|gunung|bukit|lembah|sungai|tebing|deathrun|greybox|blockout|part to terrain|materialvariant|material variant|material generator|materialcolors"
   object["building"] = "map|rumah|gedung|kota|desa|zona|pohon|batu|prop|props|tanaman|jalan"
   strong["lighting"] = "lighting|pencahayaan|cahaya|atmosphere|atmosfer|skybox|sky|bloom|colorcorrection|color correction|sunrays|sun rays|depthoffield|depth of field|pointlight|spotlight|surfacelight|volumetric|volumetrik|god rays|godrays|cuaca|weather|blizzard|clocktime|efek hujan|efek salju"
@@ -37,10 +41,15 @@ BEGIN { RS = "\001" }
   object["ui"] = ""
   strong["mesh"] = "blender|decimate|uv|fbx|topologi|topology|retopologi|retopology|retopo|subdivision|subdiv|sculpt|low poly|lowpoly|poly count|polycount|bulk import"
   object["mesh"] = "mesh|model|poly"
+  strong["vfx"] = "vfx|particle|particles|partikel|particleemitter|particle emitter|beam|beams|trail|trails|flipbook|slash|aura|hit effect|hit vfx|efek hit|impact|projectile|proyektil|shockwave|emit|emitcount|efek skill|skill effect|skill effects"
+  object["vfx"] = ""
+  # weather particles belong to lighting: generic particle words + weather word = lighting, not vfx
+  vfxgeneric = " particle particles partikel particleemitter particle emitter emit emitcount "
+  weather = " hujan salju badai petir blizzard cuaca weather rain snow storm kabut fog "
 
   nstrong = 0; nobj = 0; hasconj = 0
   for (i = 1; i <= n; i++) if (index(conj, " " w[i] " ")) hasconj = 1
-  for (f = 1; f <= 4; f++) {
+  for (f = 1; f <= 5; f++) {
     name = field[f]
     m = split(strong[name], kw, "|")
     for (j = 1; j <= m; j++) {
@@ -57,6 +66,26 @@ BEGIN { RS = "\001" }
       }
     }
     if (name in opos) nobj++
+  }
+  if ("vfx" in spos) {
+    wx = 0; for (i = 1; i <= n; i++) if (index(weather, " " w[i] " ")) wx = 1
+    if (wx) {
+      spec = 0; m = split(strong["vfx"], kw, "|")
+      for (j = 1; j <= m; j++) if (index(text, " " kw[j] " ") && !index(vfxgeneric, " " kw[j] " ")) spec = 1
+      if (!spec) {
+        if (!("lighting" in spos)) { spos["lighting"] = spos["vfx"]; nstrong++ }
+        delete spos["vfx"]; nstrong--
+      }
+    }
+  }
+  # "flipbook" is shared by ui (sprite sheet) and vfx (particle texture): the other words decide
+  if (("vfx" in spos) && ("ui" in spos) && index(text, " flipbook ")) {
+    ov = 0; m = split(strong["vfx"], kw, "|")
+    for (j = 1; j <= m; j++) if (kw[j] != "flipbook" && index(text, " " kw[j] " ")) ov = 1
+    ou = 0; m = split(strong["ui"], kw, "|")
+    for (j = 1; j <= m; j++) if (kw[j] != "flipbook" && index(text, " " kw[j] " ")) ou = 1
+    if (ou && !ov) { delete spos["vfx"]; nstrong-- }
+    else if (ov && !ou) { delete spos["ui"]; nstrong-- }
   }
   if (nstrong > 0 && !hasconj) { for (k in opos) delete opos[k]; nobj = 0 }
   if (nstrong == 0 && nobj > 1) {
@@ -82,7 +111,7 @@ BEGIN { RS = "\001" }
     }
     printf "<osiriskill>Bidang Roblox yang diminta: %s. Muat skill %s dengan Skill tool sebelum mulai, lalu ikuti isinya. Satu bidang = satu skill: jangan muat skill osiriskill lain yang bidangnya tidak diminta user.</osiriskill>", names, list
   } else if (index(text, " roblox ") || index(text, " studio ")) {
-    printf "<osiriskill>Topik Roblox. Skill osiriskill: `osiriskill:building` (map, terrain, bangunan, interior, prop), `osiriskill:lighting` (Lighting, sky, atmosphere, lampu, cuaca), `osiriskill:ui` (UI/GUI game), `osiriskill:mesh` (model di Blender). Muat hanya skill yang bidangnya diminta user; kalau tidak ada yang cocok, jangan muat.</osiriskill>"
+    printf "<osiriskill>Topik Roblox. Skill osiriskill: `osiriskill:building` (map, terrain, bangunan, interior, prop), `osiriskill:lighting` (Lighting, sky, atmosphere, lampu, cuaca), `osiriskill:ui` (UI/GUI game), `osiriskill:mesh` (model di Blender), `osiriskill:vfx` (partikel efek, slash, aura, hit, projectile, beam efek). Muat hanya skill yang bidangnya diminta user; kalau tidak ada yang cocok, jangan muat.</osiriskill>"
   }
 }' 2>/dev/null) || exit 0
 

@@ -21,6 +21,7 @@ Skill ini memandu pembuatan UI game Roblox dari desain 2D (Figma/Photoshop) samp
 | Map, terrain, bangunan, interior | `building` |
 | Lighting, cahaya, sky | `lighting` |
 | Model 3D / mesh Blender | `mesh` |
+| VFX partikel: slash, aura, hit, projectile, flipbook tekstur partikel | `vfx` |
 | Website / web app | Bukan skill ini (bukan UI game Roblox) |
 
 **Satu tugas = satu skill.** Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga dalam permintaannya. Untuk UI game Roblox, skill ini cukup sendiri; jangan ikut memuat skill desain web.

@@ -24,6 +24,7 @@ Skill ini memandu membangun map di Roblox Studio: membentuk terrain, memberi mat
 | Lighting service, ClockTime/waktu hari, Atmosphere, Sky/skybox, ColorCorrection, Bloom, SunRays, DepthOfField, lampu, PointLight, SurfaceLight, efek cahaya, bayangan, kabut, cuaca | `lighting` |
 | Modeling/edit mesh di Blender, decimate, UV, export FBX | `mesh` |
 | UI, GUI, HUD | `ui` |
+| VFX: partikel efek, slash, aura, hit/impact, projectile, beam efek | `vfx` |
 
 Aturan:
 - Satu tugas = satu skill. Jangan memuat atau mengerjakan bidang skill lain hanya karena terkait.

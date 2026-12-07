@@ -1,6 +1,6 @@
 # osiriskill
 
-Plugin Claude Code untuk membuat game Roblox. Isinya 4 skill, satu per bidang:
+Plugin Claude Code untuk membuat game Roblox. Isinya 5 skill, satu per bidang:
 
 | Skill | Dipakai untuk |
 |---|---|
@@ -8,8 +8,9 @@ Plugin Claude Code untuk membuat game Roblox. Isinya 4 skill, satu per bidang:
 | `osiriskill:lighting` | service Lighting, Sky, Atmosphere, efek post-processing, lampu, volumetric, cuaca |
 | `osiriskill:ui` | UI/GUI game: desain di Figma/Photoshop, upload aset, layout di Studio, bar, 9-slice, sprite sheet |
 | `osiriskill:mesh` | model di Blender: low-poly, UV, Decimate, topologi, export FBX ke Studio |
+| `osiriskill:vfx` | VFX skill/combat: ParticleEmitter, tekstur dan flipbook, beam, slash, aura, hit/impact, projectile, scripting VFX (Emit, Tween, RemoteEvent) |
 
-Isi skill ditulis dalam bahasa Indonesia, dari catatan 33 video tutorial (daftar di bagian [Sumber](#sumber)).
+Isi skill ditulis dalam bahasa Indonesia, dari catatan 45 video (daftar di bagian [Sumber](#sumber)).
 
 ## Cara kerja
 
@@ -21,12 +22,14 @@ Satu bidang, satu skill. Setiap kali kamu mengirim pesan, hook plugin ini membac
 - Pesan yang menyebut beberapa bidang memuat skill tiap bidang itu.
   - "buat building dan interior serta design lighting" memuat `building` dan `lighting`.
   - "buat map deathrun dengan lighting cerah dan UI timer" memuat `building`, `lighting`, dan `ui`.
+  - "buat map dengan lighting dan vfx hit" memuat `building`, `lighting`, dan `vfx`.
 - Pesan tentang Roblox tanpa bidang yang jelas hanya mendapat daftar skill. Claude memilih sendiri skill yang cocok, atau tidak memuat skill apa pun.
 - Pesan yang bukan tentang Roblox tidak disentuh, termasuk pesan tentang website dan setup Claude.
 
 Batas antar bidang:
 - **Lampu:** model lampu sebagai objek masuk `building`, sedangkan cahayanya (PointLight, Brightness, Lighting) masuk `lighting`.
 - **Model:** model yang dibuat di Blender masuk `mesh`, sedangkan menyusun atau menaruh model di map masuk `building`.
+- **Partikel:** partikel efek skill (slash, aura, hit, projectile) masuk `vfx`, sedangkan partikel cuaca masuk `lighting`. "bikin aura api biru" memuat `vfx`; "buat efek hujan" dan "buat partikel hujan" memuat `lighting` saja.
 
 ## Instalasi
 
@@ -71,7 +74,7 @@ Ikuti langkah ini apa adanya.
    ```
 
 4. Pastikan file JSON masih valid, lalu minta user memulai sesi Claude Code baru.
-5. Cek hasilnya di sesi baru: `/plugin` menampilkan `osiriskill` dalam keadaan aktif, dan daftar skill memuat `osiriskill:building`, `osiriskill:lighting`, `osiriskill:ui`, dan `osiriskill:mesh`.
+5. Cek hasilnya di sesi baru: `/plugin` menampilkan `osiriskill` dalam keadaan aktif, dan daftar skill memuat `osiriskill:building`, `osiriskill:lighting`, `osiriskill:ui`, `osiriskill:mesh`, dan `osiriskill:vfx`.
 
 ### Syarat
 
@@ -116,5 +119,6 @@ Semua langkah dan nilai berasal dari video berikut. Nilai yang tidak terbaca di 
 - **Lighting:** KHStudios, Ice Guy, Zillgo, ToastDevRBLX, Develuper, Lenny, HollyHollers
 - **UI:** Kek
 - **Mesh:** RoBuilder, SmartyRBX, Blender Secrets, SouthernShotty, Thomas Colin 3D, Quick Tech Tips, Karon
+- **VFX:** Twist VFX, Silme, VoiceLessDev34, Meta Bella, MoldySugar, Develuper, BlenderBuilder, xander22 (showcase), Pidgey (showcase)
 
 Judul tiap video ada di bagian Sumber setiap `SKILL.md` dan file `references/`.

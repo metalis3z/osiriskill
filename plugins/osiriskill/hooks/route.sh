@@ -51,7 +51,7 @@ BEGIN { RS = "\001" }
   object["building"] = "map|rumah|gedung|kota|desa|zona|pohon|batu|prop|props|tanaman|jalan"
   strong["lighting"] = "lighting|pencahayaan|cahaya|atmosphere|atmosfer|skybox|sky|bloom|colorcorrection|color correction|sunrays|sun rays|depthoffield|depth of field|pointlight|spotlight|surfacelight|volumetric|volumetrik|god rays|godrays|cuaca|weather|blizzard|clocktime|lampu|hujan|petir|kabut|fog|badai"
   object["lighting"] = ""
-  strong["ui"] = "ui|gui|hud|screengui|surfacegui|billboardgui|menu|inventory|inventori|tombol|button|hotbar|hp bar|bar hp|health bar|progress bar|round bar|9 slice|nine slice|9slice|sprite sheet|spritesheet|flipbook|figma|photoshop|uistroke|uicorner|scrollingframe"
+  strong["ui"] = "ui|gui|hud|screengui|surfacegui|billboardgui|menu|shop|toko|popup|inventory|inventori|tombol|button|hotbar|hp bar|bar hp|health bar|progress bar|round bar|9 slice|nine slice|9slice|sprite sheet|spritesheet|flipbook|figma|photoshop|uistroke|uicorner|scrollingframe"
   object["ui"] = ""
   strong["mesh"] = "blender|decimate|uv|fbx|topologi|topology|retopologi|retopology|retopo|subdivision|subdiv|sculpt|low poly|lowpoly|poly count|polycount|bulk import"
   # "model"/"poly" alone are too generic outside a Roblox prompt ("model machine learning")
@@ -62,7 +62,7 @@ BEGIN { RS = "\001" }
   vfxgeneric = " particle particles partikel particleemitter particle emitter emit emitcount beam beams "
   weather = " hujan salju badai petir blizzard cuaca weather rain snow storm kabut fog lampu "
   # words that also mean other things ("install uv", "menu di cli"): count only in a Roblox prompt
-  ambig = " uv slash trail trails impact emit menu button "
+  ambig = " uv slash trail trails impact emit menu button shop toko popup "
 
   nstrong = 0; nobj = 0; hasconj = 0
   for (i = 1; i <= n; i++) if (index(conj, " " w[i] " ")) hasconj = 1

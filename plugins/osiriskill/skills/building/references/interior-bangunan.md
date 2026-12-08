@@ -7,7 +7,7 @@ Daftar isi:
 4. Bangunan di scene outdoor (BONES: referensi, greyboxing, jembatan, bangunan lama)
 5. Aturan detail yang juga berlaku untuk bangunan
 6. Tidak terbaca / tidak pasti
-8. Sumber
+7. Sumber
 
 ## Kapan dipakai
 Untuk membuat atau memperbaiki bangunan dan interior: ruangan, gudang/tambang, rak, peti, dekorasi lantai/plafon, serta posisi rumah dan jembatan di scene terrain. Isi dikumpulkan dari catatan Terrain & Building; tidak ada catatan khusus interior selain `5 Building Tips - Ice Guy`.

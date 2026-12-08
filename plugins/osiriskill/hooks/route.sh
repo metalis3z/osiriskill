@@ -14,14 +14,18 @@ BEGIN { RS = "\001" }
   if (!match($0, /"prompt"[ \t]*:[ \t]*"([^"\\]|\\.)*"/)) exit
   p = substr($0, RSTART, RLENGTH)
   sub(/^"prompt"[ \t]*:[ \t]*"/, "", p); sub(/"$/, "", p)
+  # automated background-task events are not user prompts
+  if (index(p, "<task-notification>")) exit
   gsub(/\\[nrt]/, " ", p)
   p = tolower(p)
   gsub(/[^a-z0-9]+/, " ", p)
+  # phrases that look like game words but are not ("slash command", "pohon keputusan")
+  gsub(/(^| )slash commands?( |$)/, " ", p); gsub(/(^| )pohon keputusan( |$)/, " ", p)
   text = " " p " "
   n = split(p, w, " ")
 
   verbs = " buat buatin bikin bikinin bangun tambah tambahin tambahkan ubah ganti perbaiki benerin fix rombak pasang pasangin generate desain design make create build add update rapihin rapikan upgrade improve setup tata susun "
-  conj = " dan serta plus juga sama lalu kemudian terus and "
+  conj = " dan serta plus juga sama lalu kemudian terus dengan and "
 
   # "studio" alone means Roblox Studio, but not Visual Studio / Android Studio
   studio = 0
@@ -29,14 +33,11 @@ BEGIN { RS = "\001" }
   # Roblox context: these words mark the prompt as Roblox work
   rbx = studio || index(text, " roblox ") || index(text, " luau ") || index(text, " game ") || index(text, " gim ")
 
-  # Websites are never a Roblox field
-  web = " website web html css portofolio "
-  for (i = 1; i <= n; i++) if (index(web, " " w[i] " ")) exit
-  if (index(text, " landing page ")) exit
-  # Claude setup and non-Roblox apps: skip unless the prompt also names Roblox/Studio/game
-  # ("pakai mcp roblox buat map", "slot skill pedang di game" still route)
-  setup = " claude skill skills hook hooks mcp aplikasi app android ios react flutter vue nextjs python excel vscode "
+  # Websites, Claude setup and other apps: skip unless the prompt also names Roblox/Studio/game
+  # ("UI shop roblox, referensi dari website", "pakai mcp roblox buat map" still route)
+  setup = " website web html css portofolio claude skill skills hook hooks mcp aplikasi app android ios react flutter vue nextjs python excel vscode "
   if (!rbx) {
+    if (index(text, " landing page ")) exit
     for (i = 1; i <= n; i++) if (index(setup, " " w[i] " ")) {
       # "efek skill" / "skill effect" is a VFX request, not Claude skill setup
       if ((w[i] == "skill" || w[i] == "skills") && ((i > 1 && w[i-1] == "efek") || (i < n && (w[i+1] == "effect" || w[i+1] == "effects" || w[i+1] == "vfx")))) continue
@@ -48,17 +49,20 @@ BEGIN { RS = "\001" }
   field[1] = "building"; field[2] = "lighting"; field[3] = "ui"; field[4] = "mesh"; field[5] = "vfx"
   strong["building"] = "terrain|bangunan|building|interior|dekor|dekorasi|furnitur|furniture|ruangan|kamar|lobby|gunung|bukit|lembah|sungai|tebing|deathrun|greybox|blockout|part to terrain|materialvariant|material variant|material generator|materialcolors"
   object["building"] = "map|rumah|gedung|kota|desa|zona|pohon|batu|prop|props|tanaman|jalan"
-  strong["lighting"] = "lighting|pencahayaan|cahaya|atmosphere|atmosfer|skybox|sky|bloom|colorcorrection|color correction|sunrays|sun rays|depthoffield|depth of field|pointlight|spotlight|surfacelight|volumetric|volumetrik|god rays|godrays|cuaca|weather|blizzard|clocktime|efek hujan|efek salju"
+  strong["lighting"] = "lighting|pencahayaan|cahaya|atmosphere|atmosfer|skybox|sky|bloom|colorcorrection|color correction|sunrays|sun rays|depthoffield|depth of field|pointlight|spotlight|surfacelight|volumetric|volumetrik|god rays|godrays|cuaca|weather|blizzard|clocktime|lampu|hujan|petir|kabut|fog|badai"
   object["lighting"] = ""
   strong["ui"] = "ui|gui|hud|screengui|surfacegui|billboardgui|menu|inventory|inventori|tombol|button|hotbar|hp bar|bar hp|health bar|progress bar|round bar|9 slice|nine slice|9slice|sprite sheet|spritesheet|flipbook|figma|photoshop|uistroke|uicorner|scrollingframe"
   object["ui"] = ""
   strong["mesh"] = "blender|decimate|uv|fbx|topologi|topology|retopologi|retopology|retopo|subdivision|subdiv|sculpt|low poly|lowpoly|poly count|polycount|bulk import"
-  object["mesh"] = "mesh|model|poly"
+  # "model"/"poly" alone are too generic outside a Roblox prompt ("model machine learning")
+  object["mesh"] = rbx ? "mesh|model|poly" : "mesh"
   strong["vfx"] = "vfx|particle|particles|partikel|particleemitter|particle emitter|beam|beams|trail|trails|flipbook|slash|aura|hit effect|hit vfx|efek hit|impact|projectile|proyektil|shockwave|emit|emitcount|efek skill|skill effect|skill effects"
   object["vfx"] = ""
   # weather particles belong to lighting: generic particle words + weather word = lighting, not vfx
-  vfxgeneric = " particle particles partikel particleemitter particle emitter emit emitcount "
-  weather = " hujan salju badai petir blizzard cuaca weather rain snow storm kabut fog "
+  vfxgeneric = " particle particles partikel particleemitter particle emitter emit emitcount beam beams "
+  weather = " hujan salju badai petir blizzard cuaca weather rain snow storm kabut fog lampu "
+  # words that also mean other things ("install uv", "menu di cli"): count only in a Roblox prompt
+  ambig = " uv slash trail trails impact emit menu button "
 
   nstrong = 0; nobj = 0; hasconj = 0
   for (i = 1; i <= n; i++) if (index(conj, " " w[i] " ")) hasconj = 1
@@ -79,6 +83,13 @@ BEGIN { RS = "\001" }
       }
     }
     if (name in opos) nobj++
+  }
+  if (!rbx) for (f = 1; f <= 5; f++) {
+    name = field[f]
+    if (!(name in spos)) continue
+    clear = 0; m = split(strong[name], kw, "|")
+    for (j = 1; j <= m; j++) if (index(text, " " kw[j] " ") && !index(ambig, " " kw[j] " ")) clear = 1
+    if (!clear) { delete spos[name]; nstrong-- }
   }
   if ("vfx" in spos) {
     wx = 0; for (i = 1; i <= n; i++) if (index(weather, " " w[i] " ")) wx = 1

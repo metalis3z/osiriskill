@@ -53,7 +53,7 @@ Aturan:
 | Part-based Deathrun | `terrain-part-deathrun.md` | Advanced Terrain Deathrun - Griffswagger |
 | Interior realistic (tanpa terrain) | `interior-bangunan.md`, `penempatan-detail-prop.md` | 5 Building Tips - Ice Guy |
 
-Kalau user tidak menyebut style, tanyakan dulu style mana. Jangan mencampur nilai antar preset.
+Kalau user tidak menyebut style dan pilihannya menentukan hasil, tanyakan di pertanyaan awal; kalau tidak sempat ditanyakan, pilih style yang paling cocok dengan permintaan dan sebut di laporan akhir. Jangan mencampur nilai antar preset.
 
 ## Alur kerja umum
 Urutan dari catatan: referensi & aset → blockout/bentuk dasar → material/warna → detail (batu, air) → penempatan prop/tanaman/sightline → cek performa. Varian urutan: BONES blockout → terrain → batu → air → detail; Holly-Mesh dari yang terdekat ke terjauh (02:44).

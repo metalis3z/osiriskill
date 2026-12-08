@@ -45,7 +45,7 @@ Skill ini memandu pembuatan UI game Roblox dari desain 2D (Figma/Photoshop) samp
 | Pixel (rogue-like/gothic) | Photoshop | `style-pixel-photoshop.md` | Pixel UI - Kek |
 | Sederhana/cartoony (bar currency) | Studio langsung | `layout-scaling-studio.md` Resep 1 | Beginner Guide Roblox GUI - Kek |
 
-Aturan style: pakai satu style per pekerjaan dan ambil nilainya dari bagian style itu saja. Jangan mencampur nilai antar style (mis. outline Cartoony 3 dengan outline Stud 5). Bila user tidak menyebut style, tanyakan.
+Aturan style: pakai satu style per pekerjaan dan ambil nilainya dari bagian style itu saja. Jangan mencampur nilai antar style (mis. outline Cartoony 3 dengan outline Stud 5). Kalau user tidak menyebut style dan pilihannya menentukan hasil, tanyakan di pertanyaan awal; kalau tidak sempat ditanyakan, pilih style yang paling cocok dengan permintaan dan sebut di laporan akhir.
 
 ## Alur kerja umum
 Alur lengkap: **desain (file style) → export/upload → layout dan scaling di Studio.** Baca reference yang cocok sebelum mengerjakan; nilai di bawah hanya yang terpenting.
@@ -60,7 +60,7 @@ Alur lengkap: **desain (file style) → export/upload → layout dan scaling di 
 ### 2. Export dan upload — Import UI ke Studio - Kek, Beginner Guide, Sprite Sheet
 - Selalu PNG (JPG tanpa transparansi). Jangan export teks (buat di Studio), kecuali font tidak ada di Roblox dan teks tidak perlu diedit.
 - Maksimal 1024×1024; lebih besar di-downsize, jadi potong UI besar.
-- Upload pakai akun alt (risiko moderasi). Game harus sudah disimpan ke Roblox.
+- Upload pakai akun alt (risiko moderasi), kecuali game milik grup: upload atas nama grup itu (Open Cloud dengan `creator.groupId`), karena aset milik akun pribadi tidak bisa dipakai game grup. Game harus sudah disimpan ke Roblox.
 - Photoshop: sembunyikan teks → Ctrl+E → rename → Quick Export as PNG; glow: Create Layer, export terpisah; mask: Apply Layer Mask. Figma: Ctrl+G → sembunyikan teks → Export PNG 1x.
 - Ikon/glow yang mau diwarnai di Studio: putih murni (Levels, contoh 3 / 1.00 / 148), bukan desaturate; Roblox mewarnai dengan blend multiply.
 - Home > Asset Manager > Images > Bulk Import → klik kanan > Copy ID to Clipboard → properti `Image`.
@@ -89,7 +89,7 @@ Alur lengkap: **desain (file style) → export/upload → layout dan scaling di 
 - [ ] PNG (bukan JPG), teks tidak di-export (dibuat sebagai TextLabel di Studio), tiap gambar ≤ 1024×1024.
 - [ ] Ikon/glow yang diwarnai di Studio di-upload putih murni.
 - [ ] **Aturan user:** gambar yang di-upload ke Roblox tidak memuat data pribadi (nomor telepon, nama orang, alamat); akun pernah kena moderasi karena ini.
-- [ ] Upload memakai akun alt; ID sudah ditempel ke properti `Image`.
+- [ ] Upload memakai akun alt (atau grup pemilik game); ID sudah ditempel ke properti `Image`.
 - [ ] Ukuran dan posisi pakai Scale, Offset 0 (atau sudah di-Ultra Scale); AnchorPoint 0.5,0.5 kecuali benar-benar perlu.
 - [ ] UIAspectRatioConstraint terpasang sehingga bentuk tidak gepeng (sesuai varian yang dipakai).
 - [ ] TextLabel TextScaled ON, BackgroundTransparency 1, pakai UIStroke.

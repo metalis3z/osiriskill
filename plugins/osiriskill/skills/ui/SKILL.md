@@ -24,7 +24,7 @@ Skill ini memandu pembuatan UI game Roblox dari desain 2D (Figma/Photoshop) samp
 | VFX partikel: slash, aura, hit, projectile, flipbook tekstur partikel | `vfx` |
 | Website / web app | Bukan skill ini (bukan UI game Roblox) |
 
-**Satu tugas = satu skill.** Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga dalam permintaannya. Untuk UI game Roblox, skill ini cukup sendiri; jangan ikut memuat skill desain web.
+**Satu tugas = satu skill.** Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga dalam permintaannya. Aturan ini hanya untuk skill osiriskill; skill resmi Roblox Studio (`rbx-*`) tetap boleh dipakai. Untuk UI game Roblox, skill ini cukup sendiri; jangan ikut memuat skill desain web.
 
 ## Pilih jalur
 | Mau | Baca |
@@ -80,9 +80,9 @@ Alur lengkap: **desain (file style) → export/upload → layout dan scaling di 
 
 ## Eksekusi di Roblox Studio
 - Kerjakan lewat Roblox Studio MCP. Mulai dengan `list_roblox_studios` untuk memilih instance yang benar (lihat nama/place); tool Studio lain dimuat lewat ToolSearch dengan kata kunci "Roblox".
-- Konfirmasi ke user (instance mana dan apa yang akan diubah) sebelum mengubah game.
+- Tidak perlu minta konfirmasi lagi sebelum mengubah game: permintaan user (dan jawabannya atas pertanyaan di awal, bila ada) sudah jadi izin. Sebut di laporan akhir instance dan apa yang dibuat/diubah. Tetap tanya dulu sebelum menghapus objek atau script yang sudah ada.
 - Pakai `screen_capture` untuk mengecek hasil tampilan.
-- Properti, nilai, dan langkah tetap mengikuti `references/`. Jangan menambah fakta API di luar catatan; bila sesuatu tidak ada di catatan, katakan dan tanyakan ke user.
+- Properti, nilai, dan langkah tetap mengikuti `references/`. Fakta API Roblox/Blender: ikuti catatan. Kalau catatan tidak mencakup, cek docs resmi (skill Studio `rbx-docs-search` atau create.roblox.com/docs), jangan dari ingatan; kalau tetap tidak pasti, pilih yang aman dan laporkan di akhir.
 
 ## Checklist selesai
 - [ ] Satu style dipakai konsisten; nilai diambil dari bagian style itu saja.
@@ -98,7 +98,7 @@ Alur lengkap: **desain (file style) → export/upload → layout dan scaling di 
 - [ ] ScrollingFrame berhenti di item terakhir (AutomaticCanvasSize Y + CanvasSize 0); glow kartu tidak terpotong.
 - [ ] Leaderstats/UI tidak di tepi kanan atas yang tertutup GUI Roblox (Pixel UI 35:20).
 - [ ] Dicek di Device Emulation (1080p, VGA, iPad 2 / iPhone 14 Pro): UI tetap pada skala dan tampil sama.
-- [ ] Nilai yang "tidak terbaca" di catatan tidak dikarang; sudah ditanyakan ke user bila perlu.
+- [ ] Nilai yang "tidak terbaca" di catatan tidak dikarang; sudah disebut di laporan akhir.
 
 ## Sumber
 Index:

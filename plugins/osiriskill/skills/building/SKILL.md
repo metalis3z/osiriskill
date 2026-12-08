@@ -27,7 +27,7 @@ Skill ini memandu membangun map di Roblox Studio: membentuk terrain, memberi mat
 | VFX: partikel efek, slash, aura, hit/impact, projectile, beam efek | `vfx` |
 
 Aturan:
-- Satu tugas = satu skill. Jangan memuat atau mengerjakan bidang skill lain hanya karena terkait.
+- Satu tugas = satu skill. Jangan memuat atau mengerjakan bidang skill lain hanya karena terkait. Aturan ini hanya untuk skill osiriskill; skill resmi Roblox Studio (`rbx-*`) tetap boleh dipakai.
 - Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga dalam permintaannya (contoh: "buat rumah + interior + lighting" → building lalu lighting).
 - Meletakkan model lampu/props sebagai objek = building; mengatur cahayanya (Light object, nilai Brightness/Range, Lighting service) = lighting.
 - Isi lighting yang muncul di catatan Terrain & Building (ClockTime, Atmosphere, skybox, ColorCorrection, Bloom, SunRays, DepthOfField, SurfaceLight, setting Studio Editor Quality/Direct3D11) milik skill `lighting`; nilainya tidak ditulis di skill ini.
@@ -107,7 +107,7 @@ Urutan dari catatan: referensi & aset → blockout/bentuk dasar → material/war
 
 ## Eksekusi di Roblox Studio
 - Kerjakan lewat Roblox Studio MCP. Panggil `list_roblox_studios` untuk memilih instance Studio yang benar (lihat `name`, `mode`, `placeId`). Tool lain dimuat lewat ToolSearch dengan kata kunci "Roblox". Ikuti instruksi server MCP itu (mis. memanggil `list_roblox_skills` sebelum tugas Roblox).
-- Konfirmasi ke user sebelum mengubah game (instance mana, apa yang akan dibuat/diubah).
+- Tidak perlu minta konfirmasi lagi sebelum mengubah game: permintaan user (dan jawabannya atas pertanyaan di awal, bila ada) sudah jadi izin. Sebut di laporan akhir instance dan apa yang dibuat/diubah. Tetap tanya dulu sebelum menghapus objek atau script yang sudah ada.
 - Setelah membangun, ambil screenshot (`screen_capture`) untuk mengecek hasil terhadap checklist di bawah.
 - Plugin dari catatan (Part to Terrain, Build v4, F3X, ResizeAlign, GapFill, Material Generator) adalah alat yang dipakai manual di video. Jangan menganggap ada fungsi API untuk plugin itu, dan jangan menyebut fungsi API yang tidak ada di catatan sebagai fakta. Kalau sebuah langkah butuh plugin yang tidak bisa dijalankan lewat MCP, beri tahu user.
 - Pack Toolbox: cek dulu apakah berisi script — RKGAM3ZS 08:10.

@@ -28,7 +28,7 @@ Skill ini membuat efek visual Roblox memakai resep dari 12 video VFX (10 tutoria
 | Map, terrain, bangunan, interior, menaruh prop | `building` |
 
 Aturan:
-- Satu tugas = satu skill. Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga (contoh: "buat map dengan lighting dan vfx hit" → `building`, `lighting`, `vfx`).
+- Satu tugas = satu skill. Aturan ini hanya untuk skill osiriskill; skill resmi Roblox Studio (`rbx-*`) tetap boleh dipakai. Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga (contoh: "buat map dengan lighting dan vfx hit" → `building`, `lighting`, `vfx`).
 - Flash layar ColorCorrection yang dibuat script sesaat saat ledakan = `vfx` (resep MoldySugar); ColorCorrection permanen untuk suasana = `lighting`.
 - Aura bertema salju (snowfall di aura Twist VFX) tetap `vfx`; hujan/salju sebagai cuaca map = `lighting`.
 
@@ -55,7 +55,7 @@ Aturan keras: **pakai satu resep utuh dari satu sumber, jangan dicampur.** Janga
 | Mencocokkan gaya (anime, RNG, cartoony, glow vs gelap, cinematic) | `references/style.md` | tabel style; showcase (Excalibur Morgan Showcase - Pidgey, 0:00–0:23) |
 | Plugin, alur kerja, uji, performa | `references/workflow-plugin.md` | — |
 
-Bila efek yang diminta tidak cocok dengan satu baris pun, tanyakan ke user resep mana yang paling dekat; jangan membuat nilai sendiri. Bila user meminta meniru showcase (xander22, Pidgey), jelaskan bahwa catatan hanya punya bentuk dan warna, tanpa nilai properti.
+Bila efek yang diminta tidak cocok dengan satu baris pun, pilih resep yang paling dekat (atau tanyakan di pertanyaan awal kalau pilihannya menentukan hasil) dan sebut alasannya di laporan akhir; jangan membuat nilai sendiri. Bila user meminta meniru showcase (xander22, Pidgey), jelaskan bahwa catatan hanya punya bentuk dan warna, tanpa nilai properti.
 
 ## Alur kerja umum
 Urutan dari catatan:
@@ -89,9 +89,9 @@ Ringkasan arti properti inti (detail di `references/dasar-particleemitter.md`):
 
 ## Eksekusi di Roblox Studio lewat MCP
 - Kerjakan lewat Roblox Studio MCP. Panggil `list_roblox_studios` dulu untuk memilih instance (pakai `name`-nya). Tool Roblox lain dimuat lewat ToolSearch dengan kata kunci "Roblox".
-- Konfirmasi ke user sebelum mengubah game: sebut instance Studio, resep (nama sumber + waktu), objek yang akan dibuat (hierarki), dan script yang akan ditambahkan.
+- Tidak perlu minta konfirmasi lagi sebelum mengubah game: permintaan user (dan jawabannya atas pertanyaan di awal, bila ada) sudah jadi izin. Sebut di laporan akhir instance dan apa yang dibuat/diubah. Tetap tanya dulu sebelum menghapus objek atau script yang sudah ada. Di laporan akhir sebut juga resep (nama sumber + waktu), hierarki objek, dan script yang ditambahkan.
 - Ambil `screen_capture` sebelum dan sesudah untuk cek before/after; untuk efek emit, emit dulu sebelum mengambil gambar sesudah.
-- Jangan menulis fakta API di luar catatan. Script ditulis seperti di catatan; baris yang di catatan ditandai "tidak terbaca" atau typo layar (mis. `RaycastParams.FilterDescendantsInstance`, `TweenSerivce`) dilaporkan ke user, jangan diam-diam ditebak. Nilai yang tidak pasti: tanyakan ke user atau pakai nilai yang tercatat lalu laporkan.
+- Fakta API Roblox: ikuti catatan. Kalau catatan tidak mencakup, cek docs resmi (skill Studio `rbx-docs-search` atau create.roblox.com/docs), jangan dari ingatan. Script ditulis seperti di catatan, tapi typo layar yang jelas (mis. `RaycastParams.FilterDescendantsInstance` → `FilterDescendantsInstances`, `TweenSerivce` → `TweenService`) dibetulkan sesuai docs lalu dilaporkan. Baris yang ditandai "tidak terbaca" dan nilai yang tidak pasti: pakai nilai yang tercatat, lalu laporkan di akhir.
 - Texture ID dan AnimationId milik kreator video; teks layar Silme menyuruh mengganti AnimationId dengan animasi sendiri, jadi minta AnimationId milik user.
 
 ## Checklist selesai

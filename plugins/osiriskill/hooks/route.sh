@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # osiriskill: UserPromptSubmit hook.
 # Reads the prompt, finds which Roblox fields it asks for (building, lighting, ui, mesh, vfx)
-# and tells Claude to load exactly those skills. Prompts not about Roblox get no output.
+# and tells Claude to load exactly those skills. Website prompts, and Claude-setup or other-app
+# prompts that do not name Roblox/Studio/game, get no output.
 # Needs only bash and awk (Git Bash on Windows, macOS, Linux). Any failure exits 0 silently.
 
 input=$(cat 2>/dev/null) || exit 0
@@ -22,15 +23,27 @@ BEGIN { RS = "\001" }
   verbs = " buat buatin bikin bikinin bangun tambah tambahin tambahkan ubah ganti perbaiki benerin fix rombak pasang pasangin generate desain design make create build add update rapihin rapikan upgrade improve setup tata susun "
   conj = " dan serta plus juga sama lalu kemudian terus and "
 
-  # Not a game field: websites, Claude setup
-  block = " website web html css portofolio claude skill skills hook hooks mcp "
-  split("landing page|settings json", blockp, "|")
-  # "efek skill" / "skill effect" is a VFX request, not Claude skill setup
-  for (i = 1; i <= n; i++) if (index(block, " " w[i] " ")) {
-    if ((w[i] == "skill" || w[i] == "skills") && ((i > 1 && w[i-1] == "efek") || (i < n && (w[i+1] == "effect" || w[i+1] == "effects" || w[i+1] == "vfx")))) continue
-    exit
+  # "studio" alone means Roblox Studio, but not Visual Studio / Android Studio
+  studio = 0
+  for (i = 1; i <= n; i++) if (w[i] == "studio" && !(i > 1 && (w[i-1] == "visual" || w[i-1] == "android"))) studio = 1
+  # Roblox context: these words mark the prompt as Roblox work
+  rbx = studio || index(text, " roblox ") || index(text, " luau ") || index(text, " game ") || index(text, " gim ")
+
+  # Websites are never a Roblox field
+  web = " website web html css portofolio "
+  for (i = 1; i <= n; i++) if (index(web, " " w[i] " ")) exit
+  if (index(text, " landing page ")) exit
+  # Claude setup and non-Roblox apps: skip unless the prompt also names Roblox/Studio/game
+  # ("pakai mcp roblox buat map", "slot skill pedang di game" still route)
+  setup = " claude skill skills hook hooks mcp aplikasi app android ios react flutter vue nextjs python excel vscode "
+  if (!rbx) {
+    for (i = 1; i <= n; i++) if (index(setup, " " w[i] " ")) {
+      # "efek skill" / "skill effect" is a VFX request, not Claude skill setup
+      if ((w[i] == "skill" || w[i] == "skills") && ((i > 1 && w[i-1] == "efek") || (i < n && (w[i+1] == "effect" || w[i+1] == "effects" || w[i+1] == "vfx")))) continue
+      exit
+    }
+    if (index(text, " settings json ") || index(text, " visual studio ") || index(text, " android studio ")) exit
   }
-  for (k in blockp) if (index(text, " " blockp[k] " ")) exit
 
   field[1] = "building"; field[2] = "lighting"; field[3] = "ui"; field[4] = "mesh"; field[5] = "vfx"
   strong["building"] = "terrain|bangunan|building|interior|dekor|dekorasi|furnitur|furniture|ruangan|kamar|lobby|gunung|bukit|lembah|sungai|tebing|deathrun|greybox|blockout|part to terrain|materialvariant|material variant|material generator|materialcolors"
@@ -109,8 +122,8 @@ BEGIN { RS = "\001" }
       list = list (a > 1 ? ", " : "") "`osiriskill:" nm[a] "`"
       names = names (a > 1 ? ", " : "") nm[a]
     }
-    printf "<osiriskill>Bidang Roblox yang diminta: %s. Muat skill %s dengan Skill tool sebelum mulai, lalu ikuti isinya. Satu bidang = satu skill: jangan muat skill osiriskill lain yang bidangnya tidak diminta user.</osiriskill>", names, list
-  } else if (index(text, " roblox ") || index(text, " studio ")) {
+    printf "<osiriskill>Bidang Roblox yang diminta: %s. Muat skill %s dengan Skill tool sebelum mengerjakan (sesudah pertanyaan awal, bila ada), lalu ikuti isinya. Satu bidang = satu skill: jangan muat skill osiriskill lain yang bidangnya tidak diminta user.</osiriskill>", names, list
+  } else if (rbx) {
     printf "<osiriskill>Topik Roblox. Skill osiriskill: `osiriskill:building` (map, terrain, bangunan, interior, prop), `osiriskill:lighting` (Lighting, sky, atmosphere, lampu, cuaca), `osiriskill:ui` (UI/GUI game), `osiriskill:mesh` (model di Blender), `osiriskill:vfx` (partikel efek, slash, aura, hit, projectile, beam efek). Muat hanya skill yang bidangnya diminta user; kalau tidak ada yang cocok, jangan muat.</osiriskill>"
   }
 }' 2>/dev/null) || exit 0

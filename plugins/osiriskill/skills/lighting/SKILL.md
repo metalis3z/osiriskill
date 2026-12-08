@@ -28,7 +28,7 @@ Skill ini mengatur cahaya scene Roblox Studio memakai preset dan langkah dari 10
 | VFX skill/combat: partikel efek, slash, aura, hit/impact, projectile, beam efek | `vfx` |
 
 Aturan:
-- Satu tugas = satu skill. Jangan membangun atau menata objek dari skill ini.
+- Satu tugas = satu skill. Jangan membangun atau menata objek dari skill ini. Aturan ini hanya untuk skill osiriskill; skill resmi Roblox Studio (`rbx-*`) tetap boleh dipakai.
 - Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga (contoh: "buat rumah + interior + lighting" → `building` untuk bangunan/interior, `lighting` untuk cahayanya).
 - Kalau permintaan hanya building/interior tanpa menyebut cahaya, skill ini tidak dipakai.
 - Model lampu sebagai objek = `building`; Light object dan nilainya = `lighting`.
@@ -59,7 +59,7 @@ Aturan keras: **pakai satu preset utuh, jangan dicampur.** Jangan mengambil Ambi
 | Arti properti dan efek, nilai default place | `references/properti-dan-efek.md` | — |
 | Lighting yang muncul di video terrain/building | `references/lighting-dari-video-terrain-building.md` | RKGAM3ZS, Ice Guy 5 Tips, OKI, BONES (parsial) |
 
-Bila style yang diminta tidak cocok dengan satu baris pun, tanyakan ke user preset mana yang paling dekat; jangan membuat nilai sendiri.
+Bila style yang diminta tidak cocok dengan satu baris pun, pilih preset yang paling dekat (atau tanyakan di pertanyaan awal kalau pilihannya menentukan hasil) dan sebut alasannya di laporan akhir; jangan membuat nilai sendiri.
 
 ## Alur kerja umum
 Urutan dari catatan (properti dulu, lalu efek):
@@ -98,9 +98,9 @@ Ringkasan arti properti inti (`Lighting - Properti dan Efek`; detail di `referen
 
 ## Eksekusi di Roblox Studio
 - Kerjakan lewat Roblox Studio MCP. Panggil `list_roblox_studios` dulu untuk memilih instance (pakai `name`-nya). Tool Roblox lain dimuat lewat ToolSearch dengan kata kunci "Roblox".
-- Konfirmasi ke user sebelum mengubah game: sebut instance, preset (nama sumber + waktu), dan objek yang akan diubah/dihapus (terutama bila langkah "kosongkan Lighting").
+- Tidak perlu minta konfirmasi lagi sebelum mengubah game: permintaan user (dan jawabannya atas pertanyaan di awal, bila ada) sudah jadi izin. Sebut di laporan akhir instance dan apa yang dibuat/diubah. Tetap tanya dulu sebelum menghapus objek atau script yang sudah ada. Langkah "kosongkan Lighting" termasuk menghapus, jadi tanya dulu. Di laporan akhir sebut juga preset (nama sumber + waktu).
 - Ambil `screen_capture` sebelum dan sesudah untuk cek before/after.
-- Jangan menulis fakta API di luar catatan. Nilai yang tidak pasti di catatan: tanyakan ke user atau biarkan nilai yang ada, lalu laporkan.
+- Fakta API Roblox/Blender: ikuti catatan. Kalau catatan tidak mencakup, cek docs resmi (skill Studio `rbx-docs-search` atau create.roblox.com/docs), jangan dari ingatan; kalau tetap tidak pasti, pilih yang aman dan laporkan di akhir. Nilai yang di catatan ditandai tidak pasti: biarkan nilai yang ada, lalu laporkan.
 
 ## Checklist selesai
 Dari catatan:

@@ -25,7 +25,7 @@ Membuat dan memperbaiki mesh 3D di Blender untuk Roblox, dari primitive sampai m
 | UI | `ui` |
 | VFX di Studio: partikel, beam, slash, aura, hit/impact | `vfx` |
 
-Satu tugas = satu skill. Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga. Membuat model rumah/pohon di Blender = mesh; menyusun rumah dari Part atau menaruh model di map = building.
+Satu tugas = satu skill. Skill lain dimuat HANYA bila user secara eksplisit meminta bidang itu juga. Aturan ini hanya untuk skill osiriskill; skill resmi Roblox Studio (`rbx-*`) tetap boleh dipakai. Membuat model rumah/pohon di Blender = mesh; menyusun rumah dari Part atau menaruh model di map = building.
 
 ## Pilih jalur
 | Mau | Baca |
@@ -83,8 +83,8 @@ Bila mesh terlalu berat (hasil sculpt/scan), sisipkan **Decimate** (`decimate.md
 ## Eksekusi di Blender dan Studio
 - Kerjakan di Blender lewat **Blender MCP**: mulai dengan `get_addon_status` dan `get_scene_info`; jalankan langkah lewat `execute_blender_code` (bpy); pakai `look` untuk melihat hasil setelah tiap tahap penting (bentuk, Face Orientation, wireframe, Material Preview).
 - Terjemahkan langkah dari reference ke bpy apa adanya: jumlah vertex, nilai modifier, dan setting export diambil dari reference, bukan dikarang.
-- Import ke Studio lewat **Roblox Studio MCP** hanya bila perlu. Konfirmasi ke user sebelum mengubah game. Berhenti saat aset sudah ter-import; menempatkan di map = skill `building`.
-- Jangan menulis atau mengandalkan fakta API Blender/Roblox yang tidak ada di catatan; bila langkah butuh hal di luar catatan, sampaikan ke user.
+- Import ke Studio lewat **Roblox Studio MCP** hanya bila perlu. Tidak perlu konfirmasi lagi sebelum import (permintaan user sudah jadi izin); sebut di laporan akhir. Berhenti saat aset sudah ter-import; menempatkan di map = skill `building`.
+- Fakta API Roblox/Blender: ikuti catatan. Kalau catatan tidak mencakup, cek docs resmi (skill Studio `rbx-docs-search` atau create.roblox.com/docs), jangan dari ingatan; kalau tetap tidak pasti, pilih yang aman dan laporkan di akhir.
 
 ## Checklist selesai
 - [ ] Normal benar: Face Orientation tanpa bagian merah; sudah Alt+N > Recalculate Outside, bagian merah sisa diperbaiki terpisah (wajib setelah extrude dari edge).
